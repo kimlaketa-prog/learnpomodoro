@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍅 LearnPomodoro Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #dc2626;
+            --secondary: #2563eb;
+            --premium: #f59e0b;
+            --success: #22c55e;
+            --gray: #6b7280;
+            --light-bg: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: var(--light-bg);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .nav a {
+            margin-left: 1.5rem;
+            text-decoration: none;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+        
+        .nav a:hover {
+            color: var(--primary);
+        }
+        
+        .premium-badge {
+            background: var(--premium);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            margin-left: 1rem;
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+        
+        /* Timer Section */
+        .timer-section {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .timer-presets {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .preset-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .preset-btn:hover, .preset-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .timer-display {
+            font-size: 5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-align: center;
+            margin: 2rem 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-outline {
+            background: white;
+            border: 2px solid var(--gray);
+            color: var(--gray);
+        }
+        
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .feature-card.premium {
+            border-left-color: var(--premium);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .premium-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--premium);
+            color: white;
+            padding: 0.3rem 1rem;
+            font-size: 0.8rem;
+            border-bottom-left-radius: 0.5rem;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+        
+        .user-stats {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .upgrade-card {
+            background: linear-gradient(135deg, var(--premium), #fbbf24);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+        
+        .pricing {
+            margin-top: 1rem;
+        }
+        
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .close-modal {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Forms */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 1rem;
+        }
+        
+        .tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">🍅 LearnPomodoro Premium</div>
+        <nav class="nav">
+            <a href="#" onclick="showTab('timer')">Timer</a>
+            <a href="#" onclick="showTab('stats')">Statistikk</a>
+            <a href="#" onclick="showTab('pdf')">PDF Verktøy</a>
+            <a href="#" onclick="showModal('loginModal')">Logg Inn</a>
+            <a href="#" onclick="showModal('signupModal')">Registrer</a>
+            <span class="premium-badge">PREMIUM</span>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <main>
+            <!-- Timer Tab -->
+            <div id="timerTab" class="tab-content active">
+                <div class="timer-section">
+                    <h2>Pomodoro Timer</h2>
+                    <div class="timer-presets">
+                        <button class="preset-btn active" onclick="setTimer(25, 5)">Standard (25/5)</button>
+                        <button class="preset-btn" onclick="setTimer(50, 10)">Deep Work (50/10)</button>
+                        <button class="preset-btn" onclick="setTimer(90, 20)">Ultra Focus (90/20)</button>
+                        <button class="preset-btn" onclick="showModal('customTimerModal')">Egendefinert</button>
+                    </div>
+                    
+                    <div class="timer-display" id="timerDisplay">25:00</div>
+                    
+                    <div class="timer-controls">
+                        <button class="btn btn-primary" id="startBtn" onclick="toggleTimer()">Start Pomodoro</button>
+                        <button class="btn btn-outline" onclick="resetTimer()">Reset</button>
+                        <button class="btn btn-secondary" onclick="skipBreak()">Skip Pause</button>
+                    </div>
+                    
+                    <div class="session-info">
+                        <p>Runde: <span id="sessionCount">1</span>/4 • Fokus: <span id="focusTime">25:00</span> • Pause: <span id="breakTime">5:00</span></p>
+                    </div>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>📊 Detaljert Statistikk</h3>
+                        <p>Spore din produktivitet over tid med avanserte analyser.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📚 PDF Integrasjon</h3>
+                        <p>Last opp pensum og få AI-støtte under studiene.</p>
+                    </div>
+                    <div class="feature-card premium">
+                        <div class="premium-tag">PREMIUM</div>
+                        <h3>🤖 AI Sammendrag</h3>
+                        <p>Automatiske oppsummeringer av dine PDF-dokumenter.</p>
+                    </div>
+                    <div class="feature-card premium">
+                        <div class="premium-tag">PREMIUM</div>
+                        <h3>🎯 Spaced Repetition</h3>
+                        <p>Smart repetisjonssystem for bedre hukommelse.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Tab -->
+            <div id="statsTab" class="tab-content">
+                <div class="timer-section">
+                    <h2>Din Produktivitet</h2>
+                    <div style="text-align: center; padding: 2rem;">
+                        <div class="stat-number" id="totalSessions">0</div>
+                        <p>Totale Pomodoro-økter</p>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                            <div>
+                                <div class="stat-number" id="totalFocusTime">0</div>
+                                <p>Minutter fokusert</p>
+                            </div>
+                            <div>
+                                <div class="stat-number" id="completionRate">0%</div>
+                                <p>Fullføringsrate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PDF Tab -->
+            <div id="pdfTab" class="tab-content">
+                <div class="timer-section">
+                    <h2>PDF Studietø
